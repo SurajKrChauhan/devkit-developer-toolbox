@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevKit — a free collection of everyday developer tools.">
+  <title>DevKit — Developer Toolbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">D</span><span>dev<span class="brand-accent">kit</span><small>DEVELOPER TOOLBOX</small></span></a>
+    <nav><a href="#tools">Tools</a><a href="#about">About</a><a class="github-link" href="https://github.com/SurajKrChauhan/devkit-developer-toolbox" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> YOUR EVERYDAY DEVELOPER COMPANION</div>
+      <h1>Build faster.<br><span>Work smarter.</span></h1>
+      <p class="hero-copy">A thoughtfully crafted collection of tools that makes everyday development tasks feel effortless.</p>
+      <a class="primary-btn" href="#tools">Explore tools <span>↓</span></a>
+      <div class="hero-meta"><span><i></i> 100% free</span><span><i></i> Runs in your browser</span><span><i></i> No sign-up required</span></div>
+    </section>
+
+    <section id="tools" class="tools-section">
+      <div class="section-heading"><div><div class="eyebrow">THE TOOLBOX</div><h2>What do you need <span>today?</span></h2></div><div class="tool-count">06 TOOLS</div></div>
+      <div class="tool-grid">
+        <button class="tool-card active" data-tool="json"><span class="tool-icon purple">{ }</span><span class="tool-name">JSON Formatter</span><span class="tool-desc">Format, validate and tidy JSON.</span><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-tool="base64"><span class="tool-icon blue">⇄</span><span class="tool-name">Base64 Converter</span><span class="tool-desc">Encode or decode Base64 text.</span><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-tool="case"><span class="tool-icon orange">Aa</span><span class="tool-name">Text Case Converter</span><span class="tool-desc">Uppercase, lowercase and more.</span><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-tool="uuid"><span class="tool-icon green">◇</span><span class="tool-name">UUID Generator</span><span class="tool-desc">Generate unique random identifiers.</span><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-tool="color"><span class="tool-icon pink">◉</span><span class="tool-name">Color Picker</span><span class="tool-desc">Pick a color and copy its HEX value.</span><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-tool="password"><span class="tool-icon yellow">⌁</span><span class="tool-name">Password Checker</span><span class="tool-desc">Check password strength locally.</span><span class="card-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="workspace-section">
+      <div class="workspace-top"><div><div class="eyebrow">WORKSPACE</div><h2 id="workspace-title">JSON Formatter</h2><p id="workspace-subtitle">Make your JSON clean, readable and valid.</p></div><span class="live-pill"><i></i> READY TO USE</span></div>
+      <div class="workspace" id="workspace">
+        <div class="editor-head"><span><b class="dot-red"></b><b class="dot-yellow"></b><b class="dot-green"></b> <span id="editor-label">JSON INPUT</span></span><button class="ghost-btn" id="clear-btn">Clear</button></div>
+        <textarea id="input" spellcheck="false" placeholder='Paste your JSON here...'>{ "name": "DevKit", "type": "Developer Toolbox", "free": true }</textarea>
+        <div class="workspace-actions" id="actions"><button class="primary-btn small" id="run-btn">Format JSON ↗</button><button class="ghost-btn" id="sample-btn">Load sample</button></div>
+        <div class="output-wrap"><div class="output-head"><span id="output-label">OUTPUT</span><button class="ghost-btn" id="copy-btn">Copy output</button></div><pre id="output" aria-live="polite">Your result will appear here.</pre><div class="status" id="status">Ready when you are.</div></div>
+      </div>
+    </section>
+
+    <section id="about" class="about-strip"><div class="about-symbol">✳</div><div><h3>Simple tools. Less busywork.</h3><p>DevKit is free, lightweight, and processes your input right inside your browser. Your text is not sent to a server.</p></div><span class="about-tag">MADE FOR BUILDERS</span></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">D</span><span>dev<span class="brand-accent">kit</span><small>DEVELOPER TOOLBOX</small></span></a><span>Built for the curious. © <span id="year"></span> DevKit</span><a href="#tools">Back to top ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
