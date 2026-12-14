@@ -46,7 +46,7 @@ if(tool==="case")addSelect("case-mode","Case:",[["upper","UPPERCASE"],["lower","
 if(tool==="uuid")addNumber("uuid-count","Quantity",5,1,50);
 if(tool==="timestamp")addSelect("timestamp-unit","Input:",[["seconds","Seconds"],["milliseconds","Milliseconds"]]);
 if(tool==="passgen"){addNumber("pass-length","Length",20,8,64);addCheck("pass-upper","Uppercase");addCheck("pass-lower","Lowercase");addCheck("pass-number","Numbers");addCheck("pass-symbol","Symbols")}
-if(tool==="color"){const p=document.createElement("input");p.type="color";p.id="color-picker";p.value="#8B7CFF";p.title="Choose a color";p.style.cssText="width:42px;height:36px;border:0;background:transparent;cursor:pointer";actions.appendChild(p);p.addEventListener("input",()=>{input.value=p.value;run()})}
+if(tool==="color"){const p=document.createElement("input");p.type="color";p.id="color-picker";p.value="#8B7CFF";p.title="Choose a color";p.className="native-color-picker";const choose=document.createElement("button");choose.type="button";choose.id="color-trigger";choose.className="ghost-btn color-trigger";choose.textContent="🎨 Customize color";choose.addEventListener("click",()=>p.click());actions.append(p,choose);p.addEventListener("input",()=>{input.value=p.value;run()})}
 setOutput("Your result will appear here.");setStatus("Ready when you are.")}
 function sortObject(value){if(Array.isArray(value))return value.map(sortObject);if(value&&typeof value==="object")return Object.keys(value).sort().reduce((acc,key)=>(acc[key]=sortObject(value[key]),acc),{});return value}
 function randomIndex(max){const limit=Math.floor(4294967296/max)*max;const buf=new Uint32Array(1);do{crypto.getRandomValues(buf)}while(buf[0]>=limit);return buf[0]%max}
