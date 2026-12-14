@@ -8,7 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=mobile-compact-3">
+  <link rel="stylesheet" href="style.css?v=gap-fix-1">
+
+<style id="ambient-fix">
+/* The glow blobs sit partly off-screen; clip them in a fixed layer so they never widen the page */
+.ambient-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.topbar,main,footer{position:relative;z-index:1}
+</style>
 
 <style id="mobile-compact-critical">
 @media screen and (max-width:700px){
@@ -43,43 +49,10 @@
 }
 </style>
 
-<style id="mobile-viewport-width-fix">
-@media screen and (max-width: 700px) {
-  html, body {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    overflow-x: hidden !important;
-  }
-  body > .topbar,
-  body > main,
-  body > footer {
-    display: block;
-    width: calc(100vw - 30px) !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    margin-left: 15px !important;
-    margin-right: 15px !important;
-  }
-  body > .topbar {
-    display: flex !important;
-    justify-content: space-between !important;
-  }
-  body > main,
-  body > footer {
-    box-sizing: border-box !important;
-  }
-  .tool-grid {
-    width: 100% !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  .tool-card { min-width: 0 !important; }
-}
-</style>
 
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="ambient-layer" aria-hidden="true"><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div></div>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">D</span><span>dev<span class="brand-accent">kit</span><small>DEVELOPER TOOLBOX</small></span></a>
     <nav><a href="#tools">Tools</a><a href="#workspace">Workspace</a><a class="github-link" href="https://github.com/SurajKrChauhan/devkit-developer-toolbox" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
@@ -121,25 +94,6 @@
   <footer><a class="brand footer-brand" href="#"><span class="brand-mark">D</span><span>dev<span class="brand-accent">kit</span><small>DEVELOPER TOOLBOX</small></span></a><span>Built for the curious. © <span id="year"></span> DevKit</span><a href="#tools">Back to top ↑</a></footer>
   <script src="script.js"></script>
 
-<script id="mobile-width-diagnostic">
-(function(){
-  function show(){
-    if(window.innerWidth > 800) return;
-    var old=document.getElementById('mobile-width-debug');
-    if(old) old.remove();
-    var main=document.querySelector('main');
-    var top=document.querySelector('.topbar');
-    var d=document.createElement('div');
-    d.id='mobile-width-debug';
-    d.style.cssText='position:fixed;z-index:99999;left:6px;right:6px;bottom:6px;padding:7px 9px;border:1px solid #8f82ff;background:#101827f2;color:#fff;border-radius:8px;font:10px/1.5 monospace;white-space:normal;pointer-events:none';
-    d.textContent='DEBUG viewport:'+window.innerWidth+' | screen:'+screen.width+' | DPR:'+devicePixelRatio+' | main:'+Math.round(main.getBoundingClientRect().width)+' | topbar:'+Math.round(top.getBoundingClientRect().width)+' | doc:'+document.documentElement.clientWidth+'/'+document.documentElement.scrollWidth;
-    document.body.appendChild(d);
-  }
-  window.addEventListener('load',show);
-  window.addEventListener('resize',show);
-  setTimeout(show,500);
-})();
-</script>
 
 </body>
 </html>
