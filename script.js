@@ -17,7 +17,7 @@ function setStatus(message,error=false){status.textContent=message;status.classL
 function setOutput(value){output.textContent=value}
 function escapeHTML(value){return value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function setJsonOutput(value){
-  const token=/(("(?:\\.|[^"\\])*")\s*:)|("(?:\\.|[^"\\])*")|(-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|(true|false|null)/g;
+  const token=/("(?:\\.|[^"\\])*"\s*:)|("(?:\\.|[^"\\])*")|(-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|(true|false|null)/g;
   let result="",last=0,match;
   while((match=token.exec(value))!==null){
     result+=escapeHTML(value.slice(last,match.index));
