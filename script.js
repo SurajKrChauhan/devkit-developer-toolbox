@@ -15,11 +15,29 @@ timestamp:["Unix Timestamp","Convert Unix seconds or milliseconds into readable 
 html:["HTML Entity Tool","Escape or decode HTML entities safely.","HTML INPUT","CONVERTED HTML","Escape HTML ↗"]};
 function setStatus(message,error=false){status.textContent=message;status.classList.toggle("error",error)}
 function setOutput(value){output.textContent=value}
+function escapeHTML(value){return value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function setJsonOutput(value){
+  const token=/("(?:\\\\.|[^"\\\\])*"\\s*:)|("(?:\\\\.|[^"\\\\])*")|(-?\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b)|(true|false|null)/g;
+  let result="",last=0,match;
+  while((match=token.exec(value))!==null){
+    result+=escapeHTML(value.slice(last,match.index));
+    const raw=match[0],type=match[1]?"json-key":match[2]?"json-string":match[3]?"json-number":"json-literal";
+    result+='<span class="'+type+'">'+escapeHTML(raw)+'</span>';
+    last=token.lastIndex;
+  }
+  result+=escapeHTML(value.slice(last));output.innerHTML=result;
+}
+function setPasswordMeter(score){
+  const meter=$("password-meter"),fill=$("password-meter-fill");
+  meter.hidden=currentTool!=="password";
+  fill.style.width=(score/5*100)+"%";
+  fill.dataset.level=["very-weak","weak","fair","good","strong","very-strong"][score];
+}
 function addSelect(id,label,items){const wrap=document.createElement("label");wrap.className="extra-control";wrap.textContent=label+" ";const el=document.createElement("select");el.id=id;items.forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;el.appendChild(o)});wrap.appendChild(el);actions.appendChild(wrap)}
 function addNumber(id,label,value,min,max){const wrap=document.createElement("label");wrap.className="extra-control";wrap.textContent=label+" ";const el=document.createElement("input");el.type="number";el.id=id;el.value=value;el.min=min;el.max=max;el.className="ghost-btn";el.style.width="76px";wrap.appendChild(el);actions.appendChild(wrap)}
 function addCheck(id,label,checked=true){const wrap=document.createElement("label");wrap.className="extra-control check-control";const el=document.createElement("input");el.type="checkbox";el.id=id;el.checked=checked;wrap.append(el," "+label);actions.appendChild(wrap)}
 function clearControls(){actions.querySelectorAll(".extra-control,#color-picker").forEach(el=>el.remove())}
-function selectTool(tool){if(!config[tool])return;currentTool=tool;clearControls();document.querySelectorAll(".tool-card").forEach(card=>card.classList.toggle("active",card.dataset.tool===tool));const c=config[tool];$("workspace-title").textContent=c[0];$("workspace-subtitle").textContent=c[1];$("editor-label").textContent=c[2];$("output-label").textContent=c[3];$("run-btn").textContent=c[4];input.value=samples[tool];input.type=tool==="password"?"password":"text";input.placeholder=tool==="password"?"Enter a password to analyze locally...":tool==="uuid"?"Optional prefix (leave blank for standard UUID)...":tool==="color"?"Enter a HEX color, e.g. #8B7CFF...":"Enter "+(tool==="json"?"JSON":tool==="timestamp"?"Unix timestamp":"your text")+" here...";input.style.minHeight=tool==="json"||tool==="html"?"175px":"115px";
+function selectTool(tool){if(!config[tool])return;currentTool=tool;$("password-meter").hidden=tool!=="password";clearControls();document.querySelectorAll(".tool-card").forEach(card=>card.classList.toggle("active",card.dataset.tool===tool));const c=config[tool];$("workspace-title").textContent=c[0];$("workspace-subtitle").textContent=c[1];$("editor-label").textContent=c[2];$("output-label").textContent=c[3];$("run-btn").textContent=c[4];input.value=samples[tool];input.type=tool==="password"?"password":"text";input.placeholder=tool==="password"?"Enter a password to analyze locally...":tool==="uuid"?"Optional prefix (leave blank for standard UUID)...":tool==="color"?"Enter a HEX color, e.g. #8B7CFF...":"Enter "+(tool==="json"?"JSON":tool==="timestamp"?"Unix timestamp":"your text")+" here...";input.style.minHeight=tool==="json"||tool==="html"?"175px":"115px";
 if(tool==="json"){addSelect("json-mode","Output:",[["pretty","Pretty print"],["minify","Minify"]]);addCheck("sort-keys","Sort object keys",false)}
 if(tool==="base64")addSelect("base-mode","Action:",[["encode","Encode"],["decode","Decode"]]);
 if(tool==="url")addSelect("url-mode","Action:",[["encode","Encode component"],["decode","Decode component"],["full-encode","Encode full URL"]]);
@@ -34,7 +52,7 @@ function sortObject(value){if(Array.isArray(value))return value.map(sortObject);
 function randomIndex(max){const limit=Math.floor(4294967296/max)*max;const buf=new Uint32Array(1);do{crypto.getRandomValues(buf)}while(buf[0]>=limit);return buf[0]%max}
 function toHsl(r,g,b){r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;let h=0,s=0,l=(max+min)/2;if(d){s=d/(1-Math.abs(2*l-1));switch(max){case r:h=((g-b)/d)%6;break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4}h*=60;if(h<0)h+=360}return [Math.round(h),Math.round(s*100),Math.round(l*100)]}
 function run(){const value=input.value;try{
-if(currentTool==="json"){let parsed=JSON.parse(value);if($("sort-keys").checked)parsed=sortObject(parsed);setOutput($("json-mode").value==="minify"?JSON.stringify(parsed):JSON.stringify(parsed,null,2));setStatus("Valid JSON · "+($("json-mode").value==="minify"?"Minified successfully.":"Formatted successfully."))}
+if(currentTool==="json"){let parsed=JSON.parse(value);if($("sort-keys").checked)parsed=sortObject(parsed);setJsonOutput($("json-mode").value==="minify"?JSON.stringify(parsed):JSON.stringify(parsed,null,2));setStatus("Valid JSON · "+($("json-mode").value==="minify"?"Minified successfully.":"Formatted successfully."))}
 else if(currentTool==="base64"){const mode=$("base-mode").value;if(mode==="encode")setOutput(btoa(unescape(encodeURIComponent(value))));else{const clean=value.replace(/\s/g,"");if(!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(clean))throw Error("This is not valid Base64.");setOutput(decodeURIComponent(escape(atob(clean))))}setStatus("Base64 conversion complete.")}
 else if(currentTool==="url"){const mode=$("url-mode").value;setOutput(mode==="decode"?decodeURIComponent(value.replace(/\+/g,"%20")):mode==="full-encode"?encodeURI(value):encodeURIComponent(value));setStatus("URL conversion complete.")}
 else if(currentTool==="html"){if($("html-mode").value==="escape"){const el=document.createElement("div");el.textContent=value;setOutput(el.innerHTML)}else{const el=document.createElement("textarea");el.innerHTML=value;setOutput(el.value)}setStatus("HTML conversion complete.")}
@@ -48,6 +66,7 @@ else if(currentTool==="password"){const p=value;const checks=[p.length>=12,/[a-z
 $("run-btn").addEventListener("click",run);
 $("clear-btn").addEventListener("click",()=>{input.value="";setOutput("Your result will appear here.");setStatus("Input cleared.")});
 $("sample-btn").addEventListener("click",()=>{input.value=samples[currentTool];if(currentTool==="color"&&$("color-picker"))$("color-picker").value=samples.color;setStatus("Sample loaded.")});
+$("download-btn").addEventListener("click",()=>{const text=output.textContent;if(!text||text==="Your result will appear here.")return setStatus("Nothing to download.",true);const blob=new Blob([text],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=currentTool+"-output.txt";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);setStatus("Output download started.")});
 $("copy-btn").addEventListener("click",async()=>{const text=output.textContent;if(!text||text==="Your result will appear here.")return setStatus("Nothing to copy.",true);try{await navigator.clipboard.writeText(text);setStatus("Copied to clipboard.")}catch(e){setStatus("Clipboard unavailable. Select and copy the result.",true)}});
 document.querySelectorAll(".tool-card").forEach(card=>card.addEventListener("click",()=>{selectTool(card.dataset.tool);if(innerWidth<700)$("workspace").scrollIntoView({behavior:"smooth",block:"start"})}));
 const search=$("tool-search");if(search){search.addEventListener("input",()=>{const q=search.value.toLowerCase().trim();document.querySelectorAll(".tool-card").forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q)});});document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();search.focus()}if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run()}})}
