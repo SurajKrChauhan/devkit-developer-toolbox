@@ -1,40 +1,43 @@
 # DevKit — Developer Toolbox
 
-A free, responsive collection of everyday developer tools built with HTML, CSS and vanilla JavaScript.
+A free, responsive collection of everyday developer utilities built with HTML, CSS and vanilla JavaScript. DevKit is designed to keep common development tasks quick, simple and private.
 
-## Features
+## Tools
 
-- JSON Formatter & Validator
-- Base64 Encoder / Decoder
-- Text Case Converter
-- UUID Generator
-- HEX Color Picker
-- Password Strength Checker (runs locally in your browser)
+- **JSON Formatter** — validate and pretty-print JSON.
+- **Base64 Converter** — encode and decode Base64 text.
+- **URL Encoder** — encode URL components.
+- **Text Case Converter** — uppercase, lowercase, title and sentence case.
+- **UUID Generator** — generate UUID v4 identifiers.
+- **Color Picker** — choose and validate HEX colors.
+- **Password Strength Checker** — check password strength locally.
+- **Password Generator** — generate a random password locally.
+- **Unix Timestamp** — convert Unix timestamps to readable dates.
+- **HTML Entity Tool** — escape HTML special characters.
 
 ## Run locally
 
-1. Download or clone this repository.
-2. Open `index.html` in your browser.
+1. Clone or download this repository.
+2. Open `index.html` in a modern browser.
 
-No build tools, package installation, backend, or API keys required.
+No build step, package installation, backend, or API keys are required.
 
-## Deploy on GitHub Pages
+## Deploy with GitHub Pages
 
-1. Create a public GitHub repository named `devkit-developer-toolbox`.
-2. Upload `index.html`, `style.css`, `script.js`, and this README.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select `main` and `/ (root)`, then save.
+Enable Pages in repository **Settings → Pages**, then deploy the `main` branch from the root folder.
+
+## Keyboard shortcuts
+
+- Press `/` to focus tool search.
+- Press `Ctrl + Enter` (or `⌘ + Enter` on Mac) to run the selected tool.
 
 ## Privacy
 
-All tool operations happen in the browser. This project does not send entered text or passwords to a server. Google Fonts are loaded from Google Fonts when internet access is available.
+Tool processing happens in the browser. DevKit does not upload the text or passwords entered into its tools. Google Fonts may be requested from Google when the page loads.
 
-## Built with
+## Tech stack
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
+HTML5 · CSS3 · Vanilla JavaScript
 
 ## License
 
