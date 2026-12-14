@@ -8,7 +8,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=mobile-compact-2">
+  <link rel="stylesheet" href="style.css?v=mobile-compact-3">
+
+<style id="mobile-compact-critical">
+@media screen and (max-width:700px){
+  .topbar,main,footer{width:calc(100% - 28px)!important}
+  .topbar{height:60px!important}
+  .hero{padding:38px 0 34px!important}
+  .hero h1{font-size:clamp(39px,10vw,52px)!important;line-height:1!important;letter-spacing:-2.5px!important;margin:15px 0 11px!important}
+  .hero-copy{font-size:12px!important;line-height:1.5!important;margin-bottom:15px!important}
+  .hero-meta{margin-top:15px!important;gap:9px!important;font-size:9px!important}
+  .tools-section{padding:20px 0 34px!important}
+  .section-heading{margin-bottom:12px!important}
+  .section-heading h2{font-size:20px!important}
+  .toolbar{margin-bottom:9px!important}
+  .search-box{height:35px!important}
+  .tool-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .tool-card{min-height:96px!important;height:96px!important;padding:10px!important;border-radius:11px!important;overflow:hidden!important}
+  .tool-icon{width:26px!important;height:26px!important;margin-bottom:6px!important;font-size:12px!important}
+  .tool-name{font-size:11px!important;line-height:1.2!important;margin-bottom:3px!important}
+  .tool-desc{font-size:9px!important;line-height:1.25!important}
+  .card-arrow{right:9px!important;top:9px!important}
+  .workspace-section{padding:20px 0 34px!important}
+  .workspace-top{margin-bottom:10px!important}
+  .workspace-top h2{font-size:19px!important}
+  textarea{min-height:115px!important}
+  .about-strip{margin-bottom:28px!important;padding:12px!important}
+}
+@media screen and (max-width:390px){
+  .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .tool-card{height:92px!important;min-height:92px!important;padding:9px!important}
+  .tool-name{font-size:10px!important}
+  .tool-desc{font-size:8px!important}
+}
+</style>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
