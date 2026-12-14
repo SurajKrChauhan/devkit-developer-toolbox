@@ -120,5 +120,26 @@
   </main>
   <footer><a class="brand footer-brand" href="#"><span class="brand-mark">D</span><span>dev<span class="brand-accent">kit</span><small>DEVELOPER TOOLBOX</small></span></a><span>Built for the curious. © <span id="year"></span> DevKit</span><a href="#tools">Back to top ↑</a></footer>
   <script src="script.js"></script>
+
+<script id="mobile-width-diagnostic">
+(function(){
+  function show(){
+    if(window.innerWidth > 800) return;
+    var old=document.getElementById('mobile-width-debug');
+    if(old) old.remove();
+    var main=document.querySelector('main');
+    var top=document.querySelector('.topbar');
+    var d=document.createElement('div');
+    d.id='mobile-width-debug';
+    d.style.cssText='position:fixed;z-index:99999;left:6px;right:6px;bottom:6px;padding:7px 9px;border:1px solid #8f82ff;background:#101827f2;color:#fff;border-radius:8px;font:10px/1.5 monospace;white-space:normal;pointer-events:none';
+    d.textContent='DEBUG viewport:'+window.innerWidth+' | screen:'+screen.width+' | DPR:'+devicePixelRatio+' | main:'+Math.round(main.getBoundingClientRect().width)+' | topbar:'+Math.round(top.getBoundingClientRect().width)+' | doc:'+document.documentElement.clientWidth+'/'+document.documentElement.scrollWidth;
+    document.body.appendChild(d);
+  }
+  window.addEventListener('load',show);
+  window.addEventListener('resize',show);
+  setTimeout(show,500);
+})();
+</script>
+
 </body>
 </html>
