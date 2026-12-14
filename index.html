@@ -38,13 +38,13 @@
       </div>
     </section>
 
-    <section id="workspace" class="workspace-section">
+    <section id="workspace-section" class="workspace-section">
       <div class="workspace-top"><div><div class="eyebrow">WORKSPACE</div><h2 id="workspace-title">JSON Formatter</h2><p id="workspace-subtitle">Make your JSON clean, readable and valid.</p></div><span class="live-pill"><i></i> READY TO USE</span></div>
       <div class="workspace" id="workspace">
         <div class="editor-head"><span><b class="dot-red"></b><b class="dot-yellow"></b><b class="dot-green"></b> <span id="editor-label">JSON INPUT</span></span><button class="ghost-btn" id="clear-btn">Clear</button></div>
         <textarea id="input" spellcheck="false" placeholder='Paste your JSON here...'>{ "name": "DevKit", "type": "Developer Toolbox", "free": true }</textarea>
         <div class="workspace-actions" id="actions"><button class="primary-btn small" id="run-btn">Format JSON ↗</button><button class="ghost-btn" id="sample-btn">Load sample</button></div>
-        <div class="output-wrap"><div class="output-head"><span id="output-label">OUTPUT</span><button class="ghost-btn" id="copy-btn">Copy output</button></div><pre id="output" aria-live="polite">Your result will appear here.</pre><div class="status" id="status">Ready when you are.</div></div>
+        <div class="output-wrap"><div class="output-head"><span id="output-label">OUTPUT</span><div class="output-buttons"><button class="ghost-btn" id="download-btn">Download</button><button class="ghost-btn" id="copy-btn">Copy output</button></div></div><pre id="output" aria-live="polite">Your result will appear here.</pre><div id="password-meter" class="password-meter" hidden><div id="password-meter-fill"></div></div><div class="status" id="status">Ready when you are.</div></div>
       </div>
     </section>
 
