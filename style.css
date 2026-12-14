@@ -21,3 +21,51 @@
 .native-color-picker{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .color-trigger{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;font-size:11px}
 .color-trigger:hover{background:rgba(155,140,255,.12);border-color:#9b8cff;color:#fff}
+
+
+/* Compact mobile layout: show more tools with less scrolling */
+@media(max-width:700px){
+  .topbar,main,footer{width:calc(100% - 28px)}
+  .topbar{height:62px}
+  .brand{font-size:19px;gap:9px}
+  .brand-mark{width:33px;height:33px;border-radius:10px}
+  .topbar nav{gap:9px}
+  .topbar nav .github-link{padding:8px 10px;font-size:10px}
+  .hero{padding:42px 0 38px}
+  .hero h1{font-size:clamp(40px,10vw,56px);letter-spacing:-2.5px;margin:17px 0 12px}
+  .hero-copy{font-size:12px;line-height:1.55;margin-bottom:17px;max-width:420px}
+  .hero .primary-btn{padding:11px 14px;font-size:11px;gap:14px}
+  .hero-meta{font-size:9px;gap:10px;margin-top:18px}
+  .tools-section{padding:23px 0 42px}
+  .section-heading{margin-bottom:14px;align-items:center}
+  .section-heading h2{font-size:21px;letter-spacing:-.6px;margin-top:6px}
+  .tool-count{font-size:8px;padding:7px 8px;letter-spacing:1px}
+  .toolbar{margin-bottom:10px}
+  .search-box{height:37px;padding:0 10px}
+  .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tool-card{min-width:0;min-height:112px;padding:12px;border-radius:12px}
+  .tool-icon{width:29px;height:29px;border-radius:9px;font-size:13px;margin-bottom:9px}
+  .tool-name{font-size:12px;line-height:1.25;margin-bottom:4px}
+  .tool-desc{font-size:10px;line-height:1.35}
+  .card-arrow{right:11px;top:12px;font-size:11px}
+  .workspace-section{padding:23px 0 42px}
+  .workspace-top{margin-bottom:13px}
+  .workspace-top h2{font-size:20px}
+  .workspace-top p{font-size:10px;line-height:1.4}
+  .live-pill{padding:6px 8px;font-size:7px}
+  textarea{min-height:130px;padding:14px;font-size:12px}
+  .workspace-actions{gap:7px;padding:10px}
+  .about-strip{margin-bottom:34px;padding:14px;gap:12px}
+  .about-strip h3{font-size:13px}
+  .about-strip p{font-size:10px}
+  footer{height:70px}
+}
+@media(max-width:390px){
+  .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tool-card{min-height:105px;padding:10px}
+  .tool-icon{margin-bottom:7px}
+  .tool-name{font-size:11px}
+  .tool-desc{font-size:9px}
+  .hero h1{font-size:40px}
+  .hero-meta{gap:8px}
+}
