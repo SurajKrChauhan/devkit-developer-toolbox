@@ -16,3 +16,8 @@
 #password-meter-fill[data-level="good"]{background:#8bc9ff}
 #password-meter-fill[data-level="strong"],#password-meter-fill[data-level="very-strong"]{background:#61d9a7}
 @media(max-width:480px){.output-buttons{gap:5px}.output-buttons .ghost-btn{padding:8px 9px;font-size:10px}}
+
+/* Color picker button */
+.native-color-picker{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.color-trigger{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;font-size:11px}
+.color-trigger:hover{background:rgba(155,140,255,.12);border-color:#9b8cff;color:#fff}
