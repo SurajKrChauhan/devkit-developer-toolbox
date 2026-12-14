@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/devkit-readme-banner.svg" alt="DevKit — Developer Toolbox banner" width="100%">
+
 # DevKit — Developer Toolbox
 
 **A clean, fast and privacy-first workspace for everyday developer utilities.**
