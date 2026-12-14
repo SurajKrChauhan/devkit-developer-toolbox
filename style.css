@@ -4,3 +4,15 @@
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}.search-box{display:flex;align-items:center;gap:9px;width:min(370px,100%);padding:0 12px;height:42px;border:1px solid var(--line);border-radius:10px;background:#101827;color:#9aa7bd}.search-box input{width:100%;background:transparent;border:0;outline:0;color:var(--text);font:12px "DM Sans"}.search-box kbd{border:1px solid var(--line);padding:2px 6px;border-radius:5px;font-size:10px}.filter-label{font-size:9px;letter-spacing:1.4px;color:#8997ad}.tool-card[hidden]{display:none}.tool-card.active{background:linear-gradient(145deg,#211d3c,#101a2b)}.tool-card{animation:devkit-rise .35s both}@keyframes devkit-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:700px){.toolbar{align-items:flex-start}.filter-label{display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 /* Advanced workspace controls */
 .extra-control{display:inline-flex;align-items:center;gap:6px;color:#9aa8bd;font-size:10px;white-space:nowrap}.extra-control select{max-width:145px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#111c2d;color:#e5eaff;font:11px "DM Sans"}.extra-control input[type=number]{color:#e5eaff;background:#111c2d}.check-control input{accent-color:#9b8cff}.workspace-actions{flex-wrap:wrap}.workspace-actions .primary-btn{white-space:nowrap}.workspace{backdrop-filter:blur(14px)}.tool-card:focus-visible{outline:2px solid #a995ff;outline-offset:3px}.tool-card[hidden]{display:none}.search-box:focus-within{border-color:#9583ff;box-shadow:0 0 0 3px #9583ff18}#color-picker{border-radius:8px;overflow:hidden}.status.error{color:#ff929c}
+
+/* Output enhancements */
+.output-buttons{display:flex;gap:8px;align-items:center}
+.json-key{color:#9eb4ff}.json-string{color:#9ce4c4}.json-number{color:#ffc77d}.json-literal{color:#d4a5ff}
+.password-meter{height:7px;margin:0 18px 16px;border-radius:20px;background:#263249;overflow:hidden}
+.password-meter[hidden]{display:none}
+#password-meter-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#ff7788,#ffc66e,#61d9a7);transition:width .25s ease}
+#password-meter-fill[data-level="very-weak"],#password-meter-fill[data-level="weak"]{background:#ff7788}
+#password-meter-fill[data-level="fair"]{background:#ffc66e}
+#password-meter-fill[data-level="good"]{background:#8bc9ff}
+#password-meter-fill[data-level="strong"],#password-meter-fill[data-level="very-strong"]{background:#61d9a7}
+@media(max-width:480px){.output-buttons{gap:5px}.output-buttons .ghost-btn{padding:8px 9px;font-size:10px}}
