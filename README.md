@@ -1,19 +1,21 @@
 # DevKit — Developer Toolbox
 
-A free, responsive collection of everyday developer utilities built with HTML, CSS and vanilla JavaScript. DevKit is designed to keep common development tasks quick, simple and private.
+A free, responsive and privacy-first collection of everyday developer utilities built with HTML, CSS and vanilla JavaScript.
 
-## Tools
+## Included tools
 
-- **JSON Formatter** — validate and pretty-print JSON.
-- **Base64 Converter** — encode and decode Base64 text.
-- **URL Encoder** — encode URL components.
-- **Text Case Converter** — uppercase, lowercase, title and sentence case.
-- **UUID Generator** — generate UUID v4 identifiers.
-- **Color Picker** — choose and validate HEX colors.
-- **Password Strength Checker** — check password strength locally.
-- **Password Generator** — generate a random password locally.
-- **Unix Timestamp** — convert Unix timestamps to readable dates.
-- **HTML Entity Tool** — escape HTML special characters.
+| Tool | What it does |
+|---|---|
+| JSON Formatter | Validate, pretty-print, minify and sort JSON keys |
+| Base64 Converter | Encode and decode UTF-8 text |
+| URL Encoder / Decoder | Encode URL components or full URLs |
+| Text Case Converter | Uppercase, lowercase, title, sentence and alternating case |
+| UUID Generator | Generate up to 50 UUID v4 identifiers at once |
+| Color Studio | Pick colors and convert HEX to RGB and HSL |
+| Password Strength Checker | Review password composition locally |
+| Password Generator | Generate random passwords with custom length and character sets |
+| Unix Timestamp | Convert seconds or milliseconds to readable dates |
+| HTML Entity Tool | Escape HTML or decode entities |
 
 ## Run locally
 
@@ -22,22 +24,20 @@ A free, responsive collection of everyday developer utilities built with HTML, C
 
 No build step, package installation, backend, or API keys are required.
 
-## Deploy with GitHub Pages
-
-Enable Pages in repository **Settings → Pages**, then deploy the `main` branch from the root folder.
-
 ## Keyboard shortcuts
 
-- Press `/` to focus tool search.
+- Press `/` to focus the tool search.
 - Press `Ctrl + Enter` (or `⌘ + Enter` on Mac) to run the selected tool.
 
 ## Privacy
 
-Tool processing happens in the browser. DevKit does not upload the text or passwords entered into its tools. Google Fonts may be requested from Google when the page loads.
+Tool processing happens in your browser. DevKit does not upload the text or passwords entered into its tools. The password generator uses the browser's cryptographic random number generator. Google Fonts may be requested from Google when the page loads.
 
 ## Tech stack
 
-HTML5 · CSS3 · Vanilla JavaScript
+- HTML5
+- CSS3
+- Vanilla JavaScript
 
 ## License
 
