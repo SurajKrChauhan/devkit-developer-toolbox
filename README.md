@@ -20,7 +20,7 @@ Useful tools. No setup. Everything runs right in your browser.
 
 DevKit brings a collection of practical developer tools together in one responsive interface. Format data, convert text, generate identifiers, inspect colors and work with common web formats without installing software or creating an account.
 
-- **10 focused utilities** for common development tasks
+- **11 focused utilities** for common development tasks
 - **Browser-based processing** for the tools and inputs described below
 - **Responsive interface** for desktop and mobile screens
 - **No build process or package installation** required
@@ -39,6 +39,7 @@ DevKit brings a collection of practical developer tools together in one responsi
 | **Password Generator** | Generate passwords with custom length and character sets |
 | **Unix Timestamp** | Convert seconds or milliseconds to readable dates |
 | **HTML Entity Tool** | Escape HTML or decode entities |
+| **HTML Page Generator** | Turn plain text into a complete HTML page and download the `.html` file |
 
 ## Quick start
 
@@ -100,7 +101,10 @@ devkit-developer-toolbox/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── assets/
+│   └── devkit-readme-banner.svg
+├── README.md
+└── LICENSE
 ```
 
 ## Contributing
