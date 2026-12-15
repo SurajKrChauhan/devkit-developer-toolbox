@@ -65,7 +65,7 @@
 
   const sortObject = (v) => {
     if (Array.isArray(v)) return v.map(sortObject);
-    if (v && typeof v === "object") return Object.keys(v).sort().reduce((acc, k) => (acc[k] = sortObject(v[k]), acc), {});
+    if (v && typeof v === "object") return Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortObject(v[k])]));
     return v;
   };
   const jsonError = (e, src) => {
