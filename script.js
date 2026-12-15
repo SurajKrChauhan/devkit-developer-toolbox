@@ -142,7 +142,8 @@
       ],
       run(v, o) {
         let parsed;
-        try { parsed = JSON.parse(v); } catch (e) { throw new Error(jsonError(e, v)); }
+        const source = v.replace(/^\uFEFF/, "").trim();
+        try { parsed = JSON.parse(source); } catch (e) { throw new Error(jsonError(e, source)); }
         if (o.sort) parsed = sortObject(parsed);
         const text = o.mode === "minify" ? JSON.stringify(parsed) : JSON.stringify(parsed, null, 2);
         return { text, html: highlightJson(text), status: o.mode === "minify" ? "Valid JSON, minified" : "Valid JSON, formatted" };
@@ -213,6 +214,37 @@
       run(v, o) {
         if (o.mode === "decode") { const el = document.createElement("textarea"); el.innerHTML = v; return { text: el.value, status: "Decoded" }; }
         return { text: esc(v), status: "Escaped" };
+      }
+    },
+    {
+      id: "htmlgen", group: "Generate", name: "HTML page generator", short: "HTML Page", icon: "html", ext: "html",
+      desc: "Turn plain text into a complete, ready-to-use HTML page.",
+      ph: "Type the text you want on your page", empty: "Enter some text to generate a complete HTML page.", errTitle: "Can't generate this page",
+      keywords: "html generator create page website markup boilerplate",
+      sample: () => "Hello, welcome to my website!",
+      opts: [
+        { id: "title", type: "text", label: "Page title", def: "My First Website", placeholder: "My First Website" }
+      ],
+      run(v, o) {
+        const title = String(o.title || "My First Website").trim() || "My First Website";
+        const content = esc(v).replace(/\r\n?/g, "\n").split("\n").map((line) => line ? `    <p>${line}</p>` : "    <br>").join("\n");
+        const text = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(title)}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
+    h1 { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>${esc(title)}</h1>
+${content}
+</body>
+</html>`;
+        return { text, status: "HTML page generated", stats: "Ready to save as an .html file" };
       }
     },
     {
